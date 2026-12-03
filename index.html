@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNIBAKE | Every Loaf from Every Corner of the Earth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation Bar -->
+  <header class="navbar" id="topNav">
+    <div class="container nav-container">
+      <button type="button" class="brand-logo" data-view="home" aria-label="UNIBAKE Home">
+        <svg class="wheat-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="18" cy="18" r="17" fill="#D97724" fill-opacity="0.14" stroke="#D97724" stroke-width="1.5"/>
+          <path d="M18 28V9M18 13C15 13 13 11 13 8.5C15.5 8.5 18 10.5 18 13ZM18 13C21 13 23 11 23 8.5C20.5 8.5 18 10.5 18 13ZM18 18C14.5 18 12.5 16 12.5 13.5C15 13.5 18 15.5 18 18ZM18 18C21.5 18 23.5 16 23.5 13.5C21 13.5 18 15.5 18 18ZM18 23C14.5 23 12.5 21 12.5 18.5C15 18.5 18 20.5 18 23ZM18 23C21.5 23 23.5 21 23.5 18.5C21 18.5 18 20.5 18 23Z" stroke="#D97724" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">UNIBAKE</span>
+          <span class="brand-sub">Global Artisan Bakery</span>
+        </div>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <button type="button" class="nav-btn active" data-view="home">Home</button>
+        <button type="button" class="nav-btn" data-view="catalog">400 Loaves</button>
+        <button type="button" class="nav-btn" data-view="regions">Regions</button>
+        <button type="button" class="nav-btn" data-view="builder">Builder</button>
+        <button type="button" class="nav-btn" data-view="about">About Us</button>
+        <button type="button" class="nav-btn" data-view="help">Help</button>
+        <button type="button" class="nav-btn" data-view="terms">Terms</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="cart-trigger-btn" id="openCartBtn" aria-label="Open shopping cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span>Cart (<span id="cartCount">0</span>)</span>
+        </button>
+
+        <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="views-wrapper">
+    <!-- VIEW 1: Hero / Home -->
+    <section class="page-view active" id="view-home">
+      <div class="hero">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <span class="hero-badge">400 Heritage & Modern Recipes • Baked Fresh Hourly</span>
+            <h1>Every Loaf from Every Corner of the Earth.</h1>
+            <p>
+              From naturally leavened French levain and pillowy Japanese shokupan to warm Filipino pandesal
+              and ancient Ethiopian injera—explore 400 handcrafted breads united under one oven roof.
+            </p>
+            <div class="hero-cta-group">
+              <button type="button" class="btn btn-primary" id="exploreBtn">Explore All 400 Loaves</button>
+              <button type="button" class="btn btn-secondary" id="surpriseBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="16 3 21 3 21 8"></polyline>
+                  <line x1="4" y1="20" x2="21" y2="3"></line>
+                  <polyline points="21 16 21 21 16 21"></polyline>
+                  <line x1="15" y1="15" x2="21" y2="21"></line>
+                  <line x1="4" y1="4" x2="9" y2="9"></line>
+                </svg>
+                Surprise Me (Random Loaf)
+              </button>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-item">
+                <strong>400</strong>
+                <span>Unique Loaves</span>
+              </div>
+              <div class="stat-item">
+                <strong>65+</strong>
+                <span>Countries Represented</span>
+              </div>
+              <div class="stat-item">
+                <strong>100%</strong>
+                <span>Stone-Milled Grains</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-art-card">
+              <img src="images/signature-boule.jpg" alt="Signature Heritage Boule" class="hero-svg">
+                <rect width="400" height="320" rx="24" fill="#F2E8D8"/>
+                <circle cx="200" cy="155" r="115" fill="#E5D9C5"/>
+                <path d="M85 190C85 120 135 80 200 80C265 80 315 120 315 190C315 215 290 230 200 230C110 230 85 215 85 190Z" fill="#C96A1B"/>
+                <path d="M95 185C95 125 140 90 200 90C260 90 305 125 305 185C305 205 280 218 200 218C120 218 95 205 95 185Z" fill="#DF8534"/>
+                <path d="M145 115C165 130 185 130 205 115" stroke="#FAF6F0" stroke-width="6" stroke-linecap="round"/>
+                <path d="M130 148C160 166 195 166 225 148" stroke="#FAF6F0" stroke-width="6" stroke-linecap="round"/>
+                <path d="M155 182C180 196 215 196 240 182" stroke="#FAF6F0" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="255" cy="125" r="3" fill="#FAF6F0" opacity="0.8"/>
+                <circle cx="270" cy="140" r="2" fill="#FAF6F0" opacity="0.7"/>
+                <circle cx="120" cy="165" r="2.5" fill="#FAF6F0" opacity="0.75"/>
+                <text x="200" y="275" text-anchor="middle" fill="#2C1E16" font-family="Playfair Display, serif" font-size="18" font-weight="700">
+                  SIGNATURE HERITAGE BOULE • #001
+                </text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: 400 Loaves Catalog -->
+    <section class="page-view" id="view-catalog">
+      <div class="catalog-section">
+        <div class="container">
+          <div class="catalog-top">
+            <div>
+              <h2>The 400 Loaves Catalog</h2>
+              <p class="catalog-subtitle" id="resultsSummary">Showing 1–20 of 400 artisan loaves</p>
+            </div>
+
+            <div class="catalog-controls">
+              <div class="search-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  type="text"
+                  id="searchInput"
+                  placeholder="Search 400 loaves by name, flour, or country..."
+                  aria-label="Search loaves"
+                />
+                <button type="button" id="clearSearchBtn" class="clear-search hidden" title="Clear search">&times;</button>
+              </div>
+
+              <div class="display-selector">
+                <label for="perPageSelect">Display:</label>
+                <select id="perPageSelect" aria-label="Items per page">
+                  <option value="20" selected>20 per page</option>
+                  <option value="40">40 per page</option>
+                  <option value="100">100 per page</option>
+                  <option value="400">Show All 400</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="category-bar" id="categoryBar" role="tablist" aria-label="Bread Categories">
+            <button type="button" class="cat-pill active" data-category="All">All (400)</button>
+            <button type="button" class="cat-pill" data-category="Sourdough">Sourdough</button>
+            <button type="button" class="cat-pill" data-category="Flatbreads">Flatbreads</button>
+            <button type="button" class="cat-pill" data-category="Sweet & Brioche">Sweet & Brioche</button>
+            <button type="button" class="cat-pill" data-category="Rye & Dark">Rye & Dark</button>
+            <button type="button" class="cat-pill" data-category="Gluten-Free">Gluten-Free</button>
+          </div>
+
+          <div class="active-filter-strip hidden" id="activeFilterStrip">
+            <span id="activeFilterText"></span>
+            <button type="button" class="reset-filters-btn" id="resetAllFiltersBtn">Reset All Filters</button>
+          </div>
+
+          <nav class="pagination-bar" id="paginationTop" aria-label="Catalog top pagination"></nav>
+          <div class="loaves-grid" id="loavesGrid"></div>
+
+          <div class="empty-state hidden" id="emptyState">
+            <h3>No loaves matched your search</h3>
+            <p>Try searching for another flour, country, or reset your active filters.</p>
+            <button type="button" class="btn btn-primary" id="emptyResetBtn">Show All 400 Loaves</button>
+          </div>
+
+          <nav class="pagination-bar" id="paginationBottom" aria-label="Catalog bottom pagination"></nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: Global Regions -->
+    <section class="page-view" id="view-regions">
+      <div class="regions-section full-view-pad">
+        <div class="container">
+          <div class="section-header">
+            <h2>Explore by Global Bread Region</h2>
+            <p>Select a culinary region to open the 400-loaf catalog filtered to that region.</p>
+          </div>
+          <div class="regions-grid" id="regionCards">
+            <button type="button" class="region-card active" data-region="All">
+              <span class="region-tag">World</span>
+              <h3>All Regions</h3>
+              <p>Complete 400-loaf global collection</p>
+            </button>
+            <button type="button" class="region-card" data-region="Europe">
+              <span class="region-tag">Europe</span>
+              <h3>European Hearth</h3>
+              <p>France, Italy, Germany, UK & Nordic loaves</p>
+            </button>
+            <button type="button" class="region-card" data-region="Asia">
+              <span class="region-tag">Asia</span>
+              <h3>Asian & Pacific</h3>
+              <p>Philippines, Japan, India, Korea & Taiwan</p>
+            </button>
+            <button type="button" class="region-card" data-region="Americas">
+              <span class="region-tag">Americas</span>
+              <h3>The Americas</h3>
+              <p>Mexico, USA, Brazil, Peru & Canada</p>
+            </button>
+            <button type="button" class="region-card" data-region="Middle East & Africa">
+              <span class="region-tag">MEA</span>
+              <h3>Middle East & Africa</h3>
+              <p>Ethiopia, Morocco, Lebanon, Turkey & Egypt</p>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: Custom Loaf Builder -->
+    <section class="page-view" id="view-builder">
+      <div class="builder-section full-view-pad">
+        <div class="container">
+          <div class="builder-box">
+            <div class="builder-info">
+              <span class="hero-badge">Bespoke Hearth Service</span>
+              <h2>Custom Loaf Builder</h2>
+              <p>
+                Can’t decide among the 400 varieties? Design your own custom hearth loaf and add it
+                directly to your basket. Baked fresh to order in 45 minutes.
+              </p>
+            </div>
+
+            <form class="builder-form" id="customLoafForm">
+              <div class="form-group">
+                <label for="customBase">1. Choose Base Tradition</label>
+                <select id="customBase">
+                  <option value="French Country Levain">French Country Levain</option>
+                  <option value="Japanese Milk Shokupan">Japanese Milk Shokupan</option>
+                  <option value="Filipino Soft Pandesal">Filipino Soft Pandesal (6-Pack)</option>
+                  <option value="Italian Olive Ciabatta">Italian Olive Ciabatta</option>
+                  <option value="German Seeded Rye">German Seeded Rye</option>
+                  <option value="Gluten-Free Buckwheat Boule">Gluten-Free Buckwheat Boule</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="customFlour">2. Select Specialty Flour</label>
+                <select id="customFlour">
+                  <option value="Stone-Milled Heritage Wheat">Stone-Milled Heritage Wheat</option>
+                  <option value="Ancient Einkorn & Spelt">Ancient Einkorn & Spelt</option>
+                  <option value="Dark Roasted Rye">Dark Roasted Rye</option>
+                  <option value="Organic Hokkaido Milk Flour">Organic Hokkaido Milk Flour</option>
+                  <option value="Sorghum & Teff Blend">Sorghum & Teff Blend</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="customInclusion">3. Artisan Inclusion</label>
+                <select id="customInclusion">
+                  <option value="Roasted Garlic & Rosemary">Roasted Garlic & Rosemary</option>
+                  <option value="Black Sesame & Honey">Black Sesame & Honey</option>
+                  <option value="Aged Cheddar & Jalapeño">Aged Cheddar & Jalapeño</option>
+                  <option value="Ube Halaya Swirl">Ube Halaya Swirl</option>
+                  <option value="Toasted Walnuts & Figs">Toasted Walnuts & Figs</option>
+                  <option value="Pure Sea Salt Crust">Pure Sea Salt Crust</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="customCrust">4. Bake & Crust Finish</label>
+                <select id="customCrust">
+                  <option value="Golden & Soft">Golden & Soft</option>
+                  <option value="Classic Crisp">Classic Crisp</option>
+                  <option value="Deeply Caramelized Bien Cuit">Deeply Caramelized (Bien Cuit)</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn btn-primary builder-submit">
+                Add Custom Loaf to Basket ($11.50)
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: About Us -->
+    <section class="page-view" id="view-about">
+      <div class="info-section full-view-pad">
+        <div class="container">
+          <div class="section-header">
+            <span class="hero-badge">Our Story & Craft</span>
+            <h2>About UNIBAKE</h2>
+            <p>Preserving everyday bread traditions and pairing them with slow fermentation.</p>
+          </div>
+          <div class="info-grid">
+            <article class="info-card">
+              <h3>Global Bread Heritage</h3>
+              <p>
+                Every culture shapes dough around local grains, climate, and family meals. UNIBAKE brings
+                20 foundational traditions and 20 artisan variations together into 400 catalog entries.
+              </p>
+            </article>
+            <article class="info-card">
+              <h3>Slow Hearth Fermentation</h3>
+              <p>
+                Our sourdough and heritage loaves rely on extended cold proofing, stone-milled flours,
+                and steam-assisted baking for balanced flavor and an open, tender crumb.
+              </p>
+            </article>
+            <article class="info-card">
+              <h3>Focused Browsing</h3>
+              <p>
+                Each section opens on its own clean view so you can browse loaves, build a custom loaf,
+                or read policies without clutter.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: Help & FAQ -->
+    <section class="page-view" id="view-help">
+      <div class="info-section full-view-pad">
+        <div class="container">
+          <div class="section-header">
+            <span class="hero-badge">Customer Support & Guide</span>
+            <h2>Help & Frequently Asked Questions</h2>
+            <p>Click any question below to expand the answer.</p>
+          </div>
+          <div class="help-list" id="helpAccordion">
+            <div class="help-item">
+              <button type="button" class="help-question" aria-expanded="false">
+                <span>How do I browse all 400 loaves?</span>
+                <span class="help-plus">+</span>
+              </button>
+              <div class="help-answer">
+                <p>
+                  Open <strong>400 Loaves</strong> in the navigation bar, then use the
+                  <strong>Display</strong> dropdown (20, 40, 100, or Show All 400), category filters,
+                  or search bar.
+                </p>
+              </div>
+            </div>
+
+            <div class="help-item">
+              <button type="button" class="help-question" aria-expanded="false">
+                <span>Can I switch between pickup and delivery in my basket?</span>
+                <span class="help-plus">+</span>
+              </button>
+              <div class="help-answer">
+                <p>
+                  Yes. Click <strong>Cart</strong> at the top right and toggle between
+                  <strong>Bakery Pickup (Free)</strong> and <strong>Courier Delivery ($4.50)</strong>.
+                </p>
+              </div>
+            </div>
+
+            <div class="help-item">
+              <button type="button" class="help-question" aria-expanded="false">
+                <span>What is UNIBAKE?</span>
+                <span class="help-plus">+</span>
+              </button>
+              <div class="help-answer">
+                <p>
+                  UNIBAKE is a bakery website showcasing a variety of breads and baked goods.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 7: Terms & Conditions -->
+    <section class="page-view" id="view-terms">
+      <div class="info-section full-view-pad">
+        <div class="container">
+          <div class="terms-box">
+            <span class="hero-badge">Store Policies</span>
+            <h2>Terms & Conditions</h2>
+            <ul class="terms-list">
+              <li>
+                <strong>Allergen Notice:</strong> Loaves are prepared in a kitchen that handles wheat,
+                gluten, dairy, eggs, tree nuts, seeds, and soy. Check each item's Quick View details
+                before ordering.
+              </li>
+              <li>
+                <strong>Orders & Fulfillment:</strong> Orders placed through the basket drawer
+                generate a local confirmation receipt and reset the cart without charging live
+                payments.
+              </li>
+              <li>
+                <strong>Custom Loaves:</strong> Custom Loaf Builder selections are added directly to
+                your active basket at the stated price.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">UNIBAKE</strong>
+        <p>Every Loaf from Every Corner of the Earth • 400 Global Recipes Daily.</p>
+      </div>
+      <div class="footer-links">
+        <button type="button" class="footer-link-btn" data-view="home">Home</button>
+        <button type="button" class="footer-link-btn" data-view="catalog">400 Loaves</button>
+        <button type="button" class="footer-link-btn" data-view="about">About Us</button>
+        <button type="button" class="footer-link-btn" data-view="help">Help</button>
+        <button type="button" class="footer-link-btn" data-view="terms">Terms</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick View Modal -->
+  <div class="modal-backdrop hidden" id="quickViewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">&times;</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Slide-Out Shopping Cart Drawer -->
+  <div class="drawer-backdrop hidden" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart Drawer">
+    <div class="drawer-header">
+      <h3>Your Bakery Basket</h3>
+      <button type="button" class="modal-close" id="closeCartBtn" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div class="fulfillment-toggle">
+      <button type="button" class="fulfill-btn active" data-mode="Pickup">Bakery Pickup (Free)</button>
+      <button type="button" class="fulfill-btn" data-mode="Delivery">Courier Delivery ($4.50)</button>
+    </div>
+
+    <div class="cart-items-container" id="cartItemsContainer"></div>
+
+    <div class="drawer-footer">
+      <div class="cart-summary-row">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">$0.00</span>
+      </div>
+      <div class="cart-summary-row">
+        <span>Fulfillment</span>
+        <span id="cartShipping">$0.00</span>
+      </div>
+      <div class="cart-summary-row">
+        <span>Bakery Tax (8%)</span>
+        <span id="cartTax">$0.00</span>
+      </div>
+      <div class="cart-summary-row total">
+        <span>Total</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button type="button" class="btn btn-primary full-width" id="placeOrderBtn">Place Bakery Order</button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="java.js"></script>
+</body>
+</html>
